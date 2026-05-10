@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simple Docker Web App</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f4efe7;
+        --panel: rgba(255, 255, 255, 0.72);
+        --text: #1f2937;
+        --muted: #5b6472;
+        --accent: #0f766e;
+        --accent-2: #f97316;
+        --shadow: 0 24px 60px rgba(31, 41, 55, 0.18);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body {
+        font-family: Georgia, "Times New Roman", serif;
+        color: var(--text);
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(15, 118, 110, 0.18),
+            transparent 28%
+          ),
+          radial-gradient(
+            circle at right 20%,
+            rgba(249, 115, 22, 0.16),
+            transparent 24%
+          ),
+          linear-gradient(135deg, #f8f1e5 0%, var(--bg) 100%);
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      .card {
+        width: min(720px, 100%);
+        padding: 40px;
+        border: 1px solid rgba(31, 41, 55, 0.08);
+        border-radius: 28px;
+        background: var(--panel);
+        backdrop-filter: blur(14px);
+        box-shadow: var(--shadow);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 18px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(15, 118, 110, 0.12);
+        color: var(--accent);
+        font:
+          600 0.9rem/1.1 system-ui,
+          sans-serif;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.5rem, 6vw, 4.8rem);
+        line-height: 0.96;
+        letter-spacing: -0.04em;
+      }
+
+      p {
+        margin: 20px 0 0;
+        max-width: 56ch;
+        font:
+          400 1.08rem/1.7 system-ui,
+          sans-serif;
+        color: var(--muted);
+      }
+
+      .meta {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 28px;
+      }
+
+      .tile {
+        padding: 18px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid rgba(31, 41, 55, 0.08);
+      }
+
+      .label {
+        display: block;
+        margin-bottom: 8px;
+        font:
+          600 0.8rem/1 system-ui,
+          sans-serif;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent-2);
+      }
+
+      .value {
+        font:
+          600 1.05rem/1.4 system-ui,
+          sans-serif;
+      }
+
+      @media (max-width: 640px) {
+        .card {
+          padding: 28px;
+          border-radius: 22px;
+        }
+
+        .meta {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="eyebrow">Dockerized app on port 3000</div>
+      <h1>Simple HTML web app</h1>
+      <p>
+        This page is served by a minimal Node server inside Docker. It listens
+        on port 3000 and includes a lightweight health check endpoint at
+        /healthz.
+      </p>
+
+      <section class="meta" aria-label="App details">
+        <div class="tile">
+          <span class="label">Runtime</span>
+          <div class="value">Node.js + Docker</div>
+        </div>
+        <div class="tile">
+          <span class="label">Port</span>
+          <div class="value">3000</div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
